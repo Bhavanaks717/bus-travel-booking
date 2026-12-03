@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusGo - Book Your Journey</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">🚌 BusGo<span>.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#search">Book Tickets</a>
+            <a href="#services">Services</a>
+        </nav>
+
+        <a href="#search" class="nav-button">Book Now</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">YOUR JOURNEY STARTS HERE</span>
+
+            <h1>Travel More.<br>
+                Worry Less.</h1>
+
+            <p>
+                Discover comfortable journeys, easy bookings
+                and unforgettable travel experiences with BusGo.
+            </p>
+
+            <a href="#search" class="hero-button">Explore Buses →</a>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-wrapper" id="search">
+        <div class="search-box">
+            <div class="search-heading">
+                <span>PLAN YOUR TRIP</span>
+                <h2>Find Your Perfect Bus</h2>
+                <p>Enter your journey details to discover available buses.</p>
+            </div>
+
+            <form id="searchForm">
+                <div class="form-group">
+                    <label for="source">FROM</label>
+                    <input type="text" id="source"
+                           placeholder="Departure city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">TO</label>
+                    <input type="text" id="destination"
+                           placeholder="Destination city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelDate">JOURNEY DATE</label>
+                    <input type="date" id="travelDate" required>
+                </div>
+
+                <button type="submit" id="searchButton">
+                    Search Buses →
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results-section" id="resultsSection">
+        <div class="container">
+            <span class="section-tag">TRAVEL OPTIONS</span>
+            <h2>Available Buses</h2>
+
+            <p id="resultsMessage">
+                Enter your journey details above to search for buses.
+            </p>
+
+            <div id="busResults" class="bus-results"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <span class="section-tag">WHY BUSGO?</span>
+        <h2>Travel Made Simple</h2>
+        <p class="services-subtitle">
+            Everything you need for a comfortable journey.
+        </p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">🎫</div>
+                <h3>Easy Booking</h3>
+                <p>Book your bus tickets through a simple process.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💺</div>
+                <h3>Choose Your Seat</h3>
+                <p>Select Normal, Premium and Sleeper seats.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Comfortable Travel</h3>
+                <p>Enjoy a comfortable and happy journey.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>🚌 BusGo<span>.</span></h2>
+        <p>Your Journey, Our Responsibility.</p>
+        <p class="copyright">
+            © 2026 BusGo. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="/script.js"></script>
+
+</body>
+</html>
