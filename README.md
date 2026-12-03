@@ -1,209 +1,229 @@
+# BusGo – Bus Travel Booking System
 
-# BusGo - Bus Travel Booking System
+## 1. Project Overview
 
-## Project Overview
+BusGo is a web-based bus travel booking system developed using Java, Spring Boot, Spring Data JPA, MySQL, HTML, CSS, and JavaScript.
 
-BusGo is a web-based bus travel booking system developed using Spring Boot, Java, MySQL, HTML, CSS and JavaScript.
+The application helps passengers search for buses, view bus details, select seats, and manage their bookings. It also provides administrative features for managing buses, passenger bookings, and booking information.
 
-The system allows passengers to search for available buses, view bus details, select seats and book tickets. It also provides an admin dashboard to manage buses and bookings.
-
-## Technologies Used
+## 2. Technologies Used
 
 - Java 21
 - Spring Boot
 - Spring Data JPA
+- Hibernate
 - MySQL
 - HTML5
 - CSS3
 - JavaScript
-- REST API
+- Bootstrap 5
+- REST APIs
 - Maven
 
-## Features
+## 3. Main Features
 
-### Passenger Module
-- Search buses based on source, destination and travel date.
-- View available buses.
-- Select seats.
-- Choose seat types.
-- Select sleeper berth positions.
+### Passenger Features
+
+- Search buses using source, destination, and travel date.
+- View available bus details.
+- Select available seats.
+- Choose different seat types.
+- Select upper or lower sleeper berths.
+- Enter passenger information.
 - Book bus tickets.
 - View booking details.
 
-### Admin Module
-- Admin dashboard.
+### Admin Features
+
+- View the admin dashboard.
 - View total buses.
 - View total bookings.
 - View today's bookings.
 - Add new buses.
-- View bus details.
-- Update bus information.
+- View bus information.
+- Update bus details.
 - Delete buses.
 - View passenger bookings.
-- Edit booking details.
+- Edit booking information.
 - Cancel bookings.
 
 ### Booking Management
+
 - Passenger information management.
-- Seat selection.
+- Seat selection and management.
 - Seat type selection.
 - Fare calculation.
 - Booking status management.
 - Sleeper upper and lower berth selection.
 - Seat availability checking.
+- Duplicate seat booking prevention.
 
 ### Reports and Filters
+
 - Filter bookings by source.
 - Filter bookings by destination.
 - Filter bookings by travel date.
 - Filter bookings by passenger name.
+- View booking statistics.
 
-## REST API Endpoints
+## 4. REST API Endpoints
 
 ### Bus APIs
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
+| HTTP Method | Endpoint | Description |
+|---|---|---|
 | GET | `/api/v1/buses` | Get all buses |
-| POST | `/api/v1/buses` | Add a bus |
-| PUT | `/api/v1/buses/{busId}` | Update a bus |
+| POST | `/api/v1/buses` | Add a new bus |
+| PUT | `/api/v1/buses/{busId}` | Update bus details |
 | DELETE | `/api/v1/buses/{busId}` | Delete a bus |
-| GET | `/api/v1/buses/search` | Search buses |
+| GET | `/api/v1/buses/search` | Search for buses |
 
 ### Booking APIs
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
+| HTTP Method | Endpoint | Description |
+|---|---|---|
 | POST | `/api/v1/bus-bookings` | Create a booking |
 | GET | `/api/v1/bus-bookings` | Get all bookings |
 | GET | `/api/v1/bus-bookings/{id}` | Get booking by ID |
-| PUT | `/api/v1/bus-bookings/{id}` | Update booking |
-| DELETE | `/api/v1/bus-bookings/{id}` | Cancel or delete booking |
+| PUT | `/api/v1/bus-bookings/{id}` | Update booking details |
+| DELETE | `/api/v1/bus-bookings/{id}` | Cancel or delete a booking |
 
-### Additional APIs
+*Note: Confirm the endpoint paths and HTTP methods against the implemented controllers before treating this table as final API documentation.*
 
-- Dashboard statistics
-- Route-based booking reports
-- Date-based booking reports
-- Passenger-based booking reports
-- Seat availability
-- Sleeper upgrade
+## 5. Database
 
-## Database
+The project documentation currently describes MySQL as the database.
 
-The project uses MySQL as its database.
+**Database name:** `bus_travel_db`
 
-Database name:
-
-`bus_travel_db`
-
-Main tables:
-
+**Main tables:**
 - `buses`
 - `bus_bookings`
 
-The application uses Spring Data JPA for database operations and automatic ID generation.
+Spring Data JPA is used to perform database operations through repository interfaces.
 
-## Project Structure
-
-```text
-bus-travel-booking
-|
-+-- src
-|   +-- main
-|       +-- java
-|       |   +-- controller
-|       |   +-- entity
-|       |   +-- repository
-|       |   +-- service
-|       |
-|       +-- resources
-|           +-- static
-|           |   +-- index.html
-|           |   +-- admin.html
-|           |   +-- admin.js
-|           |
-|           +-- application.properties
-|
-+-- pom.xml
-+-- README.md
-```
-
-## Installation and Setup
-
-### Prerequisites
-
-- Java 21
-- MySQL Server
-- Eclipse IDE
-- Maven
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/your-username/bus-travel-booking.git
-```
-
-### Step 2: Create the Database
-
-Open MySQL and execute:
+### Create the Database
 
 ```sql
 CREATE DATABASE bus_travel_db;
 ```
 
-### Step 3: Configure Database
+Configure the database connection in `src/main/resources/application.properties` using your database username and password.
 
-Update `application.properties` with your MySQL username and password.
+## 6. Project Structure
 
-### Step 4: Run the Application
+```text
+bus-travel-booking/
+|
++-- src/
+|   +-- main/
+|       +-- java/
+|       |   +-- com/example/bus_travel_booking/
+|       |       +-- controller/
+|       |       +-- entity/
+|       |       +-- repository/
+|       |       +-- service/
+|       |
+|       +-- resources/
+|           +-- static/
+|           |   +-- index.html
+|           |   +-- style.css
+|           |   +-- script.js
+|           |   +-- js/
+|           |       +-- app.js
+|           |
+|           +-- application.properties
+|
++-- pom.xml
++-- Dockerfile
++-- README.md
+```
 
-Run the main Spring Boot application.
+## 7. Installation and Setup
 
-### Step 5: Open the Application
+### Prerequisites
 
-Passenger page:
+- Java 21
+- MySQL Server (if configured as the application database)
+- Maven
+- Eclipse IDE or another Java IDE
+- Git
 
-http://localhost:8080/index.html
+### Step 1: Clone the Repository
 
-Admin page:
+```bash
+git clone https://github.com/Bhavanaks717/bus-travel-booking.git
+```
 
-http://localhost:8080/admin.html
+### Step 2: Open the Project
 
-## Validation
+Open the cloned project in Eclipse IDE or your preferred Java IDE.
 
-The application includes validations for:
+### Step 3: Create the Database
+
+If the application is configured to use MySQL, execute:
+
+```sql
+CREATE DATABASE bus_travel_db;
+```
+
+### Step 4: Configure the Database
+
+Update `src/main/resources/application.properties` with the correct database URL, username, and password.
+
+### Step 5: Run the Application
+
+Run the main Spring Boot application class, or use:
+
+```bash
+mvn spring-boot:run
+```
+
+### Step 6: Open the Application
+
+Open your browser and visit:
+
+```text
+http://localhost:8080/
+```
+
+## 8. Validation
+
+The application includes booking-related validations such as:
 
 - Required passenger information.
 - Source and destination must be different.
 - Valid seat number.
 - Valid fare.
 - Travel date validation.
-- Seat availability.
-- Preventing duplicate seat bookings.
+- Seat availability checking.
+- Prevention of duplicate seat bookings.
 
-## Future Enhancements
+## 9. Future Enhancements
 
-- Admin authentication.
+- Admin authentication and authorization.
 - Online payment integration.
 - Email ticket confirmation.
-- Booking history for passengers.
+- Passenger booking history.
 - Improved responsive design.
 - PDF ticket generation.
 
-## Developed As
+## 10. Developed As
 
-Academic project - Bus Travel Booking System.
+Academic Project – Bus Travel Booking System.
 
-<img width="1777" height="832" alt="Screenshot 2026-12-01 110307" src="https://github.com/user-attachments/assets/abb260ce-0c1a-4228-9748-6dc2560a876e" />
+## 11. Project Screenshots
 
-<img width="1912" height="916" alt="Screenshot 2026-12-01 094233" src="https://github.com/user-attachments/assets/9e6d15f9-22af-4f3d-989e-fab3c7b05612" />
+### BusGo Application
 
-<img width="1662" height="662" alt="Screenshot 2026-12-01 110641" src="https://github.com/user-attachments/assets/8cd8597c-a613-4eac-b924-9a703e5eb754" />
+![BusGo Screenshot 1](https://github.com/user-attachments/assets/abb260ce-0c1a-4228-9748-6dc2560a876e)
 
-<img width="1745" height="877" alt="Screenshot 2026-12-01 110913" src="https://github.com/user-attachments/assets/30a28005-e5ed-45f6-ae98-c6b69c1eb9a4" />
+![BusGo Screenshot 2](https://github.com/user-attachments/assets/9e6d15f9-22af-4f3d-989e-fab3c7b05612)
 
+![BusGo Screenshot 3](https://github.com/user-attachments/assets/8cd8597c-a613-4eac-b924-9a703e5eb754)
 
+![BusGo Screenshot 4](https://github.com/user-attachments/assets/30a28005-e5ed-45f6-ae98-c6b69c1eb9a4)
 
+## 12. GitHub Repository
 
-
+[BusGo – Bus Travel Booking System](https://github.com/Bhavanaks717/bus-travel-booking)
